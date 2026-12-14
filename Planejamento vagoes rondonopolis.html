@@ -6,7 +6,7 @@ nav button{font-size:18px;background:none;border:0;color:#1a3a6b;padding:10px 18
 main{padding:0 20px 30px}.box{background:#fff;padding:12px;display:flex;gap:12px;flex-wrap:wrap;align-items:end}label{display:flex;flex-direction:column;gap:3px;font-size:12px}
 input,select,.btn{padding:7px;border:1px solid #b8c2d6;border-radius:4px}.btn{background:#1a3a6b;color:#fff;cursor:pointer}.alt{background:#fff;color:#1a3a6b}
 .sc{overflow-x:auto}table{border-collapse:collapse;background:#fff;width:100%;white-space:nowrap}th,td{border:1px solid #9fc9e6;padding:6px 9px;text-align:center}th{background:#175e82;color:#fff}
-.fo{background:#4a90d9}.badge{display:inline-block;padding:1px 6px;border-radius:3px;font-size:11px;color:#fff;background:#4a90d9}.badge.pj{background:#f0a500;color:#1a3a6b}.kpis{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}.kpi{background:#fff;border-left:5px solid #f0a500;padding:10px 16px;min-width:210px}.kpi small{display:block}.kpi b{display:block;font:700 26px "Barlow Condensed","Arial Narrow",sans-serif;color:#1a3a6b}.kpi.bad{border-left-color:#9c0006}.kpi.bad b{color:#9c0006}.leg{display:flex;gap:18px;margin:8px 0}.leg i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px}.gr{background:#fff;padding:8px}.wd{text-transform:capitalize}td.l{text-align:left}.capt{color:#5a6a85;font-size:12px;margin:8px 0}.blk{padding-bottom:6px}table.cl{border:0}.cl th{background:#1a3a6b;border:0;font-weight:600;padding:9px 12px}.cl td{border:0;border-bottom:1px solid #e3e8f1;padding:9px 12px}.cl td.l{text-align:left;font-weight:600}.cl small{color:#9c0006;font-weight:600}.cl tr.tot td{background:#eef3fa;border-bottom:1px solid #c9d6ea}.aviso{color:#9c0006}#modal{position:fixed;inset:0;background:rgba(10,20,40,.55);display:flex;align-items:center;justify-content:center;z-index:9}#modal[hidden]{display:none}#modal .card{background:#fff;padding:22px 26px;border-top:4px solid #f0a500;max-width:460px}#modal h2{margin:0 0 6px}#modal p{margin:4px 0 14px}#modal .ops{display:flex;gap:10px;flex-wrap:wrap}.tot td{font-weight:700;background:#c5e6f5}.pos{background:#c6efce!important;color:#006100;font-weight:700}.neg{background:#ffc7ce!important;color:#9c0006;font-weight:700}#msg{color:#9c0006}
+.fo{background:#4a90d9}.badge{display:inline-block;padding:1px 6px;border-radius:3px;font-size:11px;color:#fff;background:#4a90d9}.badge.pj{background:#f0a500;color:#1a3a6b}.kpis{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}.kpi{box-shadow:0 0 0 1px #e3e8f1;background:#fff;border-left:5px solid #f0a500;padding:10px 16px;min-width:210px}.kpi small{display:block}.kpi b{display:block;font:700 26px "Barlow Condensed","Arial Narrow",sans-serif;color:#1a3a6b}.kpi.bad{border-left-color:#9c0006}.kpi.bad b{color:#9c0006}.leg{display:flex;gap:18px;margin:8px 0}.leg i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px}.gr{background:#fff;padding:8px;border:1px solid #e3e8f1}.wd{text-transform:capitalize}td.l{text-align:left}.capt{color:#5a6a85;font-size:12px;margin:8px 0}.blk{padding-bottom:6px}table.cl{border:0}.cl th{background:#1a3a6b;border:0;font-weight:600;padding:9px 12px}.cl td{border:0;border-bottom:1px solid #e3e8f1;padding:9px 12px}.cl td.l{text-align:left;font-weight:600}.cl small{color:#9c0006;font-weight:600}.cl tr.tot td{background:#eef3fa;border-bottom:1px solid #c9d6ea}.aviso{color:#9c0006}.pd{display:block;color:#9c0006!important;font-size:10.5px!important;font-weight:600;line-height:1.3;margin-top:2px}#modal{position:fixed;inset:0;background:rgba(10,20,40,.55);display:flex;align-items:center;justify-content:center;z-index:9}#modal[hidden]{display:none}#modal .card{background:#fff;padding:22px 26px;border-top:4px solid #f0a500;max-width:460px}#modal h2{margin:0 0 6px}#modal p{margin:4px 0 14px}#modal .ops{display:flex;gap:10px;flex-wrap:wrap}.tot td{font-weight:700;background:#c5e6f5}.pos{background:#c6efce!important;color:#006100;font-weight:700}.neg{background:#ffc7ce!important;color:#9c0006;font-weight:700}#msg{color:#9c0006}
 </style>
 <header><h1>INPASA — Planejamento de estoque e vagões, Rondonópolis</h1></header>
 <nav><button data-t="painel" class="on">Painel</button><button data-t="est">Estoque</button><button data-t="prog">Programação de vagões</button></nav>
@@ -511,9 +511,13 @@ function dados(){
 function term(t,D){
  const vs=(f,st)=>sum(D.V.filter(v=>v.term==t&&v.st==st&&(!f||v.fil==f)).map(v=>v.ah+v.ae));
  const tq=f=>(+S.tq[t+f+'AE']||0)+(+S.tq[t+f+'AH']||0),tot=f=>tq(f)+vs(f,'patio')+vs(f,'desc');
- return {vs,tq,tot,geral:tot(F[0])+tot(F[1]),tr:D.TR.filter(x=>x.t==t),
+ const sp=(f,st)=>{const l=D.V.filter(v=>v.term==t&&v.st==st&&(!f||v.fil==f));return {ae:sum(l.map(v=>v.ae)),ah:sum(l.map(v=>v.ah))}};
+ const tp=f=>{const fs=f?[f]:F;return {ae:sum(fs.map(x=>+S.tq[t+x+'AE']||0)),ah:sum(fs.map(x=>+S.tq[t+x+'AH']||0))}};
+ const ad=(...a)=>({ae:sum(a.map(x=>x.ae)),ah:sum(a.map(x=>x.ah))}),totp=f=>ad(tp(f),sp(f,'patio'),sp(f,'desc')),gp=ad(totp(F[0]),totp(F[1]));
+ return {vs,tq,tot,sp,tp,totp,gp,geral:tot(F[0])+tot(F[1]),tr:D.TR.filter(x=>x.t==t),
   E:S.prog.filter(e=>e.t==t&&e.d>=D.base).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h))};
 }
+const pdn=p=>(p.ae||p.ah)?`<small class="pd">Anidro ${fmt(p.ae)}<br>Hidratado ${fmt(p.ah)}</small>`:'';
 const nome=e=>e.pj?'PROJETADO':esc(e.p);
 const cel=v=>`<td class="${v<0?'neg':'pos'}">${Math.round(v).toLocaleString('pt-BR')}</td>`;
 function lista(a,b){const o=[],x=new Date(a+'T12:00');while(o.length<62){const s=x.toISOString().slice(0,10);if(s>b)break;o.push(s);x.setDate(x.getDate()+1)}return o}
@@ -549,8 +553,8 @@ function compacto(D){
   const trd=d=>sum(P.tr.filter(x=>x.dt==d).map(x=>x.v));
   let ac=0;const sem_=[],com=[];for(const e of E){ac+=e.fo*S.lv;sem_.push(P.geral-ac);com.push(P.geral-ac+sum(P.tr.filter(x=>x.dt<e.d).map(x=>x.v)))}
   const H=['Filial','Tanque','Pátio','Em descarga','Total',...Dt.map(d=>'Trânsito<br>'+br(d)),...E.map(e=>`<span class="wd">${wd(e.d)}</span><br>${br(e.d)}<br>${e.pj?'Projetado':esc(e.p)} ${e.h||''}`)];
-  const R=F.map((f,i)=>`<tr><td class="l">${f}</td><td>${fmt(P.tq(f))}</td><td>${fmt(P.vs(f,'patio'))}</td><td>${fmt(P.vs(f,'desc'))}</td><td><b>${fmt(P.tot(f))}</b></td>${Dt.map(d=>`<td>${fmt(sum(P.tr.filter(x=>x.dt==d&&x.f==f).map(x=>x.v)))}</td>`).join('')}${i?'':E.map(e=>`<td rowspan="2"><b>${e.q}</b> vagões${e.fo?`<br><small>${e.fo} sem ordem</small>`:''}</td>`).join('')}</tr>`);
-  R.push(`<tr class="tot"><td class="l">Total</td><td>${fmt(P.tq(F[0])+P.tq(F[1]))}</td><td>${fmt(P.vs('','patio'))}</td><td>${fmt(P.vs('','desc'))}</td><td>${fmt(P.geral)}</td>${Dt.map(()=>'<td></td>').join('')}${sem_.map(cel).join('')}</tr>`);
+  const R=F.map((f,i)=>`<tr><td class="l">${f}</td><td>${fmt(P.tq(f))}${pdn(P.tp(f))}</td><td>${fmt(P.vs(f,'patio'))}${pdn(P.sp(f,'patio'))}</td><td>${fmt(P.vs(f,'desc'))}${pdn(P.sp(f,'desc'))}</td><td><b>${fmt(P.tot(f))}</b>${pdn(P.totp(f))}</td>${Dt.map(d=>`<td>${fmt(sum(P.tr.filter(x=>x.dt==d&&x.f==f).map(x=>x.v)))}</td>`).join('')}${i?'':E.map(e=>`<td rowspan="2"><b>${e.q}</b> vagões${e.fo?`<br><small>${e.fo} sem ordem</small>`:''}</td>`).join('')}</tr>`);
+  R.push(`<tr class="tot"><td class="l">Total</td><td>${fmt(P.tq(F[0])+P.tq(F[1]))}${pdn(P.tp(''))}</td><td>${fmt(P.vs('','patio'))}${pdn(P.sp('','patio'))}</td><td>${fmt(P.vs('','desc'))}${pdn(P.sp('','desc'))}</td><td>${fmt(P.geral)}${pdn(P.gp)}</td>${Dt.map(()=>'<td></td>').join('')}${sem_.map(cel).join('')}</tr>`);
   R.push(`<tr class="tot"><td class="l" colspan="5">Com trânsito</td>${Dt.map(d=>`<td>${fmt(trd(d))}</td>`).join('')}${com.map(cel).join('')}</tr>`);
   const g='';
   h+=`<div class="blk"><h2>${t}</h2><div class="sc"><table class="cl"><tr>${H.map(x=>`<th>${x}</th>`).join('')}</tr>${R.join('')}</table></div>${E.length?'':'<p class="capt">Nenhum encoste cadastrado neste período.</p>'}${g}</div>`}
@@ -566,22 +570,22 @@ function completo(D){
    return {d,es,vg,fa,cons:fa*S.lv,prog:vg*S.lv,dsem:P.geral-(ac-fa*S.lv),disp:P.geral-(ac-fa*S.lv)+sum(P.tr.filter(x=>x.dt<d).map(x=>x.v)),trd:sum(P.tr.filter(x=>x.dt==d).map(x=>x.v)),sem:P.geral-ac,com:P.geral-ac+sum(P.tr.filter(x=>x.dt<d).map(x=>x.v))}}).filter(c=>c.d>=de);
   R[t]={P,cols};
   const rup=cols.find(c=>c.sem<0),rc=cols.find(c=>c.com<0),mn=cols.reduce((a,c)=>c.sem<a.sem?c:a);
-  kp.push(`<div class="kpi"><small>${t}: estoque atual</small><b>${fmt(P.geral)} L</b></div>`,
+  R[t].kp=(`<div class="kpi"><small>${t}: estoque atual</small><b>${fmt(P.geral)} L</b>${pdn(P.gp)}</div>`,
    `<div class="kpi ${rup?'bad':''}"><small>${t}: saldo sem trânsito</small><b>${rup?'Ruptura em '+br(rup.d):'Sem ruptura'}</b><small>Menor saldo: ${fmt(mn.sem)} L em ${br(mn.d)}</small><small>Com trânsito: ${rc?'ruptura em '+br(rc.d):'sem ruptura'}</small></div>`);
  }
- let h=`<div class="blk"><div class="capt ctt"></div><h2>Visão de ${br(dd[0])} a ${br(dd[dd.length-1])}</h2>`+(S.imp.data?'':'<p class="aviso">Importe o Data na aba Estoque para ver o trânsito, o pátio e a descarga.</p>')+`<div class="kpis">${kp.join('')}</div></div>`;
- for(const t of T){const c=R[t].cols,row=(n,f)=>`<tr><td class="l"><b>${n}</b></td>${c.map(f).join('')}</tr>`;
-  h+=`<div class="blk"><h2>${t}</h2><div class="leg"><span><i style="background:${COR[t]}"></i>Saldo sem trânsito (prioritário)</span><span><i style="background:#9aa5b8"></i>Saldo com trânsito (previsto)</span><span><i style="background:repeating-linear-gradient(90deg,#ee8a8e 0 6px,transparent 6px 10px)"></i>A consumir no dia (ordens faltando × ${S.lv.toLocaleString('pt-BR')} L)</span><span>Ponto vermelho = ruptura sem trânsito</span><span>Valores em m³, antes do encoste do dia</span></div><div class="gr">${grafico(c.map(x=>x.dsem),c.map(x=>x.disp),c.map(x=>x.cons),c.map(x=>x.fa),dd,COR[t])}</div><div class="sc"><table><tr><th>Dia</th>${c.map(x=>`<th class="wd">${wd(x.d)}<br>${br(x.d)}</th>`).join('')}</tr>`+
+ let h='';
+ T.forEach((t,ti)=>{const c=R[t].cols,row=(n,f)=>`<tr><td class="l"><b>${n}</b></td>${c.map(f).join('')}</tr>`;
+  h+=`<div class="blk">${ti==0?'<div class="capt ctt"></div>'+(S.imp.data?'':'<p class="aviso">Importe o Data na aba Estoque para ver o trânsito, o pátio e a descarga.</p>'):''}<h2>${t} · ${br(dd[0])} a ${br(dd[dd.length-1])}</h2><div class="kpis">${R[t].kp}</div><div class="leg"><span><i style="background:${COR[t]}"></i>Saldo sem trânsito (prioritário)</span><span><i style="background:#9aa5b8"></i>Saldo com trânsito (previsto)</span><span><i style="background:repeating-linear-gradient(90deg,#ee8a8e 0 6px,transparent 6px 10px)"></i>A consumir no dia (ordens faltando × ${S.lv.toLocaleString('pt-BR')} L)</span><span>Ponto vermelho = ruptura sem trânsito</span><span>Valores em m³, antes do encoste do dia</span></div><div class="gr">${grafico(c.map(x=>x.dsem),c.map(x=>x.disp),c.map(x=>x.cons),c.map(x=>x.fa),dd,COR[t])}</div><div class="sc"><table><tr><th>Dia</th>${c.map(x=>`<th class="wd">${wd(x.d)}<br>${br(x.d)}</th>`).join('')}</tr>`+
    row('Encostes',x=>`<td>${x.es.map(e=>`<div>${e.pj?'<span class="badge pj">Projetado</span>':esc(e.p)} ${e.h||''} · ${e.q} vag${e.fo?` <span class="badge">${e.fo} sem ordem</span>`:''}</div>`).join('')||'-'}</td>`)+
    row('Vagões total',x=>`<td>${x.vg||'-'}</td>`)+row('Ordens faltando',x=>`<td>${sum(x.es.map(e=>e.fo))||'-'}</td>`)+row('Volume programado (vagões × litros)',x=>`<td>${fmt(x.prog)}</td>`)+row('A consumir do estoque (ordens faltando × litros)',x=>`<td>${fmt(x.cons)}</td>`)+row('Disponível no dia, sem trânsito',x=>`<td class="${x.fa&&x.dsem<x.cons?'neg':''}">${fmt(x.dsem)}</td>`)+row('Disponível no dia, com trânsito',x=>`<td>${fmt(x.disp)}</td>`)+
-   row('Trânsito previsto no dia',x=>`<td>${fmt(x.trd)}</td>`)+row('Saldo após o encoste, sem trânsito',x=>cel(x.sem))+row('Saldo após o encoste, com trânsito',x=>cel(x.com))+`</table></div></div>`}
- return h+'<div class="blk"><p>O trânsito de um dia entra no estoque do dia seguinte. Consumo do estoque = ordens faltando × litros por vagão.</p></div>';
+   row('Trânsito previsto no dia',x=>`<td>${fmt(x.trd)}</td>`)+row('Saldo após o encoste, sem trânsito',x=>cel(x.sem))+row('Saldo após o encoste, com trânsito',x=>cel(x.com))+`</table></div>${ti==T.length-1?'<p class="capt">O trânsito de um dia entra no estoque do dia seguinte. Consumo do estoque = ordens faltando × litros por vagão.</p>':''}</div>`});
+ return h;
 }
 function painel(D){$('capc').innerHTML=compacto(D);$('capf').innerHTML=completo(D)}
 // ---- imagem e PDF ----
 const agora=()=>new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
 const aviso=m=>{$('bst').textContent=m};
-const shot=(el,w)=>html2canvas(el,{scale:2,backgroundColor:'#f2f4f8',windowWidth:Math.max(1300,w||el.scrollWidth+40),onclone:d=>d.querySelectorAll('.sc').forEach(s=>s.style.overflow='visible')});
+const shot=el=>{const tw=Math.ceil(Math.max(el.scrollWidth,...[...el.querySelectorAll('table')].map(t=>t.offsetWidth)));return html2canvas(el,{scale:2,backgroundColor:'#ffffff',width:tw,windowWidth:Math.max(1300,tw+80),onclone:d=>{d.querySelectorAll('.sc').forEach(s=>s.style.overflow='visible');d.querySelectorAll('#cap,#capc,#capf,.blk').forEach(x=>x.style.width=tw+'px')}})};
 const nomeArq=(ext,v)=>`Planejamento_Rondonopolis_${VER[v].nome}_${($('base').value||hoje)}.${ext}`;
 const VER={c:{el:'capc',nome:'compacta'},f:{el:'capf',nome:'completa'}};
 function escolher(){return new Promise(res=>{const m=$('modal');m.hidden=false;const fim=v=>{m.hidden=true;m.onclick=null;res(v)};
@@ -594,12 +598,13 @@ $('bimg').onclick=async()=>{const v=await escolher();if(!v)return;gerar(async v=
  try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);cp=true}catch(e){}
  aviso(cp?'Imagem baixada e copiada: cole no Teams com Ctrl+V.':'Imagem baixada: anexe no Teams.')},v)};
 $('bpdf').onclick=async()=>{const v=await escolher();if(!v)return;gerar(async v=>{
- const el=$(VER[v].el),{jsPDF}=window.jspdf,pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),PW=297,PH=210,M=8,wmax=PW-2*M,hmax=PH-2*M;let y=M,first=true;
+ const el=$(VER[v].el),{jsPDF}=window.jspdf,pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),PW=297,PH=210,M=8,wmax=PW-2*M,hmax=PH-2*M-5;let y=M,first=true;
  const W=el.scrollWidth+40;
  for(const b of el.querySelectorAll('.blk')){
   const c=await shot(b,W);let w=wmax,h=c.height*w/c.width;if(h>hmax){h=hmax;w=c.width*h/c.height}
-  if(!first&&y+h>PH-M){pdf.addPage();y=M}
-  pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',M,y,w,h);y+=h+3;first=false}
+  if(!first&&y+h>PH-M-5){pdf.addPage();y=M}
+  pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',M+(wmax-w)/2,y,w,h);y+=h+3;first=false}
+ const n=pdf.getNumberOfPages();for(let i=1;i<=n;i++){pdf.setPage(i);pdf.setFontSize(8);pdf.setTextColor(120);pdf.text(`INPASA · Planejamento Rondonópolis (${VER[v].nome}) · gerado em ${agora()} · Página ${i} de ${n}`,PW/2,PH-4,{align:'center'})}
  pdf.save(nomeArq('pdf',v));aviso('PDF gerado.')},v)};
 
 $('sem').onclick=()=>{[$('base').value,$('pate').value]=semana();render()};
